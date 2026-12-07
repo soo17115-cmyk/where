@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script>
+const WEBAPP_URL = '__WEBAPP_URL__';
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f3a5f">
+<meta name="color-scheme" content="light dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="위치 보내기">
+<title>위치 보내기</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f3a5f'/%3E%3Cpath d='M32 10c-9.4 0-17 7.4-17 16.6C15 39 32 54 32 54s17-15 17-27.4C49 17.4 41.4 10 32 10z' fill='%23fff'/%3E%3Ccircle cx='32' cy='27' r='6.5' fill='%231f3a5f'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%231f3a5f'/%3E%3Cpath d='M90 30c-26 0-47 20.5-47 46C43 110 90 152 90 152s47-42 47-76c0-25.5-21-46-47-46z' fill='%23fff'/%3E%3Ccircle cx='90' cy='76' r='18' fill='%231f3a5f'/%3E%3C/svg%3E">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%EC%9C%84%EC%B9%98%20%EB%B3%B4%EB%82%B4%EA%B8%B0%22%2C%22short_name%22%3A%22%EC%9C%84%EC%B9%98%20%EB%B3%B4%EB%82%B4%EA%B8%B0%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%231f3a5f%22%2C%22theme_color%22%3A%22%231f3a5f%22%7D">
+<style>
+  :root {
+    --bg: #f4f6fa;
+    --card: #ffffff;
+    --text: #17233a;
+    --muted: #5b6678;
+    --navy: #1f3a5f;
+    --navy-press: #152a46;
+    --btn-text: #ffffff;
+    --line: #d7dde7;
+    --ok: #1d6b45;
+    --err: #b3261e;
+    --input-bg: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1724;
+      --card: #172235;
+      --text: #eef2f8;
+      --muted: #a9b4c6;
+      --navy: #3d6aa3;
+      --navy-press: #2f5687;
+      --btn-text: #ffffff;
+      --line: #2b3a52;
+      --ok: #6fd39b;
+      --err: #ff8a80;
+      --input-bg: #0f1724;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1724; --card: #172235; --text: #eef2f8; --muted: #a9b4c6;
+    --navy: #3d6aa3; --navy-press: #2f5687; --btn-text: #ffffff; --line: #2b3a52;
+    --ok: #6fd39b; --err: #ff8a80; --input-bg: #0f1724;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, "Samsung Sans", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+    font-size: 20px;
+    line-height: 1.5;
+    min-height: 100vh;
+    min-height: 100dvh;
+    -webkit-text-size-adjust: 100%;
+    word-break: keep-all;
+  }
+  main {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 24px 16px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+  h1 {
+    font-size: 26px;
+    margin: 8px 0 4px;
+    color: var(--text);
+    letter-spacing: -0.5px;
+  }
+  .sub { color: var(--muted); font-size: 18px; margin: 0 0 16px; text-align: center; }
+
+  .token-box {
+    width: 100%;
+    background: var(--card);
+    border: 2px solid var(--navy);
+    border-radius: 16px;
+    padding: 18px 16px;
+    margin-bottom: 20px;
+  }
+  .token-box label { display: block; font-weight: 700; font-size: 21px; margin-bottom: 10px; }
+  .token-box input {
+    width: 100%;
+    font-size: 20px;
+    padding: 14px 12px;
+    border: 2px solid var(--line);
+    border-radius: 12px;
+    background: var(--input-bg);
+    color: var(--text);
+  }
+  .token-box input:focus { outline: 3px solid var(--navy); outline-offset: 1px; }
+  .token-box button {
+    margin-top: 12px;
+    width: 100%;
+    font-size: 21px;
+    font-weight: 700;
+    padding: 14px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--navy);
+    color: var(--btn-text);
+  }
+  .token-msg { margin-top: 8px; font-size: 18px; color: var(--err); min-height: 1em; }
+
+  .center {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 12px 0;
+  }
+  #sendBtn {
+    width: min(68vw, 260px);
+    height: min(68vw, 260px);
+    border-radius: 50%;
+    border: 0;
+    background: var(--navy);
+    color: var(--btn-text);
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    box-shadow: 0 10px 28px rgba(15, 30, 55, 0.35), inset 0 -6px 0 rgba(0,0,0,0.18);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .08s ease, background .15s ease;
+  }
+  #sendBtn:active { transform: scale(0.96); background: var(--navy-press); }
+  #sendBtn:disabled { opacity: 0.7; }
+  #sendBtn:focus-visible { outline: 4px solid var(--text); outline-offset: 4px; }
+  #sendBtn svg { width: 64px; height: 64px; }
+
+  #status {
+    margin-top: 24px;
+    text-align: center;
+    min-height: 3em;
+    width: 100%;
+  }
+  .st-progress { font-size: 24px; font-weight: 700; color: var(--muted); }
+  .st-ok { font-size: 28px; font-weight: 800; color: var(--ok); }
+  .st-addr { font-size: 24px; font-weight: 700; color: var(--text); margin-top: 6px; }
+  .st-err { font-size: 22px; font-weight: 700; color: var(--err); }
+
+  .guide {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 17px;
+    color: var(--muted);
+    margin-top: 12px;
+  }
+  .guide b { color: var(--text); }
+  .guide p { margin: 4px 0; }
+  .reset {
+    margin-top: 16px;
+    font-size: 15px;
+    color: var(--muted);
+    background: none;
+    border: 0;
+    text-decoration: underline;
+    padding: 8px;
+  }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>위치 보내기</h1>
+  <p class="sub">버튼을 누르면 지금 위치가 전송됩니다</p>
+
+  <section id="tokenBox" class="token-box hidden">
+    <label for="tokenInput">처음 한 번만: 토큰 붙여넣기</label>
+    <input id="tokenInput" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="여기에 길게 눌러 붙여넣기">
+    <button id="tokenSave" type="button">저장</button>
+    <div id="tokenMsg" class="token-msg"></div>
+  </section>
+
+  <div class="center">
+    <button id="sendBtn" type="button" aria-describedby="status">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C8.1 2 5 5.1 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+      <span>위치 보내기</span>
+    </button>
+    <div id="status" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="guide">
+    <p><b>삼성 인터넷</b>: 아래 메뉴 ≡ → 페이지 추가 → 홈 화면</p>
+    <p><b>크롬</b>: 오른쪽 위 ⋮ → 홈 화면에 추가</p>
+    <p>그다음부터는 홈 화면의 '위치 보내기' 아이콘으로 여세요</p>
+  </div>
+
+  <button id="resetToken" class="reset" type="button">토큰 다시 넣기</button>
+</main>
+
+<script>
+(function () {
+  var KEY = 'myloc_token';
+  var $ = function (id) { return document.getElementById(id); };
+  var btn = $('sendBtn'), status = $('status');
+  var tokenBox = $('tokenBox'), tokenInput = $('tokenInput'), tokenMsg = $('tokenMsg');
+  var memToken = '';
+
+  function getToken() {
+    try { return localStorage.getItem(KEY) || memToken || ''; } catch (e) { return memToken || ''; }
+  }
+  function setToken(v) {
+    memToken = v;
+    try { localStorage.setItem(KEY, v); } catch (e) {}
+  }
+  function clearToken() {
+    memToken = '';
+    try { localStorage.removeItem(KEY); } catch (e) {}
+  }
+  function showTokenBox(show) {
+    tokenBox.classList.toggle('hidden', !show);
+    if (show) { tokenInput.value = ''; tokenMsg.textContent = ''; }
+  }
+
+  // 설정 링크(주소#t=토큰)로 한 번 열면 토큰을 저장하고 주소창에서 지운다.
+  (function () {
+    var m = /[#&]t=([^&]+)/.exec(location.hash || '');
+    if (!m) return;
+    var t = decodeURIComponent(m[1]).trim();
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; }
+    if (t) setToken(t);
+  })();
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function showProgress(t) { status.innerHTML = '<div class="st-progress">' + esc(t) + '</div>'; }
+  function showError(t) { status.innerHTML = '<div class="st-err">' + esc(t) + '</div>'; }
+  function showOk(time, address) {
+    status.innerHTML = '<div class="st-ok">보냄 ✓ ' + esc(time || '') + '</div>' +
+      (address ? '<div class="st-addr">' + esc(address) + '</div>' : '');
+  }
+  function nowHM() {
+    var d = new Date();
+    return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+  }
+
+  $('tokenSave').addEventListener('click', function () {
+    var v = (tokenInput.value || '').trim();
+    if (!v) { tokenMsg.textContent = '토큰을 붙여넣어 주세요'; return; }
+    setToken(v);
+    showTokenBox(false);
+    status.innerHTML = '<div class="st-progress">저장했어요. 이제 버튼을 누르세요</div>';
+  });
+  $('resetToken').addEventListener('click', function () {
+    clearToken();
+    showTokenBox(true);
+    status.innerHTML = '';
+    tokenInput.focus();
+  });
+
+  function done() { btn.disabled = false; }
+
+  function geoErrorText(err) {
+    if (!err) return '위치를 찾지 못했어요. 다시 눌러 주세요';
+    if (err.code === 1) return '위치 권한을 허용해 주세요 — 주소창 왼쪽 자물쇠 → 권한 → 위치 허용';
+    if (err.code === 3) return '위치 찾는 시간이 너무 오래 걸려요. 휴대폰 설정에서 위치(GPS)를 켜고 다시 눌러 주세요';
+    return '위치를 찾지 못했어요. 휴대폰 위치(GPS)가 켜져 있는지 확인하고 다시 눌러 주세요';
+  }
+
+  function send(pos) {
+    var token = getToken();
+    showProgress('보내는 중…');
+    if (navigator.onLine === false) { showError('인터넷 연결을 확인해 주세요'); return done(); }
+    var c = pos.coords;
+    fetch(WEBAPP_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ token: token, lat: c.latitude, lng: c.longitude, acc: Math.round(c.accuracy), via: '버튼' }),
+      redirect: 'follow'
+    }).then(function (r) {
+      return r.text();
+    }).then(function (txt) {
+      var data;
+      try { data = JSON.parse(txt); } catch (e) { data = null; }
+      if (data && data.ok) {
+        showOk(data.time || nowHM(), data.address || '');
+      } else if (data && data.error) {
+        showError(String(data.error));
+      } else {
+        showError('서버 응답을 읽지 못했어요. 잠시 뒤 다시 눌러 주세요');
+      }
+    }).catch(function () {
+      showError('인터넷 연결을 확인해 주세요');
+    }).then(done);
+  }
+
+  btn.addEventListener('click', function () {
+    if (!getToken()) {
+      showTokenBox(true);
+      showError('먼저 위쪽 칸에 토큰을 넣고 저장해 주세요');
+      tokenInput.focus();
+      return;
+    }
+    if (!('geolocation' in navigator)) { showError('이 브라우저는 위치 기능을 쓸 수 없어요. 크롬이나 삼성 인터넷으로 열어 주세요'); return; }
+    if (WEBAPP_URL.indexOf('__') === 0) { showError('아직 전송 주소가 설정되지 않았어요'); return; }
+    btn.disabled = true;
+    showProgress('위치 찾는 중…');
+    navigator.geolocation.getCurrentPosition(send, function (err) {
+      showError(geoErrorText(err));
+      done();
+    }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 });
+  });
+
+  showTokenBox(!getToken());
+})();
+</script>
+</body>
+</html>
